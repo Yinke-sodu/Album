@@ -1,3 +1,10 @@
+import {
+  GridLayout,
+  JustifiedLayout,
+  MasonryLayout,
+} from '@/features/photo-browsing'
+import { useUIStore } from '@/store'
+
 import PhotoCard from './PhotoCard'
 
 import type { PhotoView } from '../sample-photos'
@@ -8,28 +15,36 @@ interface PhotoGridProps {
   onSelect: (photoId: string) => void
 }
 
-/** 网格浏览布局 */
+/** 图片浏览区域：根据全局布局偏好渲染网格 / 瀑布流 / 自适应 */
 export default function PhotoGrid({
   photos,
   selectedId,
   onSelect,
 }: PhotoGridProps) {
+  const layout = useUIStore((state) => state.browseLayout)
+
   if (!photos.length) {
     return (
       <p className="py-16 text-center text-xs text-subtle">没有找到匹配的图片</p>
     )
   }
 
-  return (
-    <div className="grid grid-cols-3 gap-x-3 gap-y-5">
-      {photos.map((photo) => (
-        <PhotoCard
-          key={photo.id}
-          onSelect={() => onSelect(photo.id)}
-          photo={photo}
-          selected={photo.id === selectedId}
-        />
-      ))}
-    </div>
+  const renderPhoto = (photo: PhotoView) => (
+    <PhotoCard
+      aspectRatio={layout === 'grid' ? 1 : undefined}
+      onSelect={() => onSelect(photo.id)}
+      photo={photo}
+      selected={photo.id === selectedId}
+    />
   )
+
+  if (layout === 'grid') {
+    return <GridLayout photos={photos} renderItem={renderPhoto} />
+  }
+
+  if (layout === 'justified') {
+    return <JustifiedLayout photos={photos} renderItem={renderPhoto} />
+  }
+
+  return <MasonryLayout photos={photos} renderItem={renderPhoto} />
 }

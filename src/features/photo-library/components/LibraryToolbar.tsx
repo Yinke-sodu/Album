@@ -1,12 +1,13 @@
 import {
   ChevronLeft,
   ChevronRight,
-  Grid2X2,
   Palette,
   Search,
   Star,
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+
+import { LayoutMenu } from '@/features/photo-browsing'
 
 interface LibraryToolbarProps {
   keyword: string
@@ -52,10 +53,7 @@ export default function LibraryToolbar({
 
       <div className="flex items-center gap-1.5">
         <div className="flex items-center gap-2">
-          <button className={toolButtonClass} type="button">
-            <Grid2X2 size={16} strokeWidth={1.5} />
-            布局
-          </button>
+          <LayoutMenu />
           <button className={toolButtonClass} type="button">
             <Palette size={16} strokeWidth={1.5} />
             颜色

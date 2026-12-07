@@ -6,10 +6,17 @@ interface PhotoCardProps {
   photo: PhotoView
   selected: boolean
   onSelect: () => void
+  /** 统一比例（如网格布局的 1:1），不传则使用图片原始比例 */
+  aspectRatio?: number
 }
 
 /** 图片卡片：点击选中，空格由页面统一处理打开大图 */
-export default function PhotoCard({ photo, selected, onSelect }: PhotoCardProps) {
+export default function PhotoCard({
+  photo,
+  selected,
+  onSelect,
+  aspectRatio,
+}: PhotoCardProps) {
   return (
     <button
       className="group w-full text-center"
@@ -26,8 +33,13 @@ export default function PhotoCard({ photo, selected, onSelect }: PhotoCardProps)
       >
         <img
           alt={photo.name}
-          className="aspect-[305/170] w-full object-cover transition-opacity group-hover:opacity-95"
+          className="w-full object-cover transition-opacity group-hover:opacity-95"
           src={photo.src}
+          style={{
+            aspectRatio: aspectRatio
+              ? String(aspectRatio)
+              : `${photo.width} / ${photo.height}`,
+          }}
         />
       </div>
       <p

@@ -11,6 +11,8 @@
   --color-strip: #d9d9d9;
   /* 选中态强调色 */
   --color-accent: #3379ff;
+  /* 分隔线 / 描边 */
+  --color-line: #e5e5e5;
 
   --font-sans:
     'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui,
