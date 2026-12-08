@@ -4,20 +4,22 @@ import type { ReactNode } from 'react'
 import type { LayoutPhoto } from '../types'
 
 const GAP = 12
-const TARGET_ROW_HEIGHT = 220
+const ROW_HEIGHT_RATIO = 0.72
 
 interface LayoutRow<T> {
   photos: T[]
   height: number
 }
 
-/** 按容器宽度与目标行高把图片切成若干等高行 */
+/** 按容器宽度、列数与目标行高把图片切成若干等高行 */
 function buildRows<T extends LayoutPhoto>(
   photos: T[],
   width: number,
+  columns: number,
 ): LayoutRow<T>[] {
-  if (width <= 0) return []
+  if (width <= 0 || columns <= 0) return []
 
+  const targetHeight = (width / columns) * ROW_HEIGHT_RATIO
   const rows: LayoutRow<T>[] = []
   let current: T[] = []
   let aspectSum = 0
@@ -25,7 +27,7 @@ function buildRows<T extends LayoutPhoto>(
   for (const photo of photos) {
     const aspect = photo.width / photo.height || 1
     const projectedWidth =
-      (aspectSum + aspect) * TARGET_ROW_HEIGHT + GAP * current.length
+      (aspectSum + aspect) * targetHeight + GAP * current.length
 
     if (current.length > 0 && projectedWidth > width) {
       rows.push({
@@ -41,7 +43,7 @@ function buildRows<T extends LayoutPhoto>(
   }
 
   if (current.length > 0) {
-    rows.push({ photos: current, height: TARGET_ROW_HEIGHT })
+    rows.push({ photos: current, height: targetHeight })
   }
 
   return rows
@@ -50,12 +52,14 @@ function buildRows<T extends LayoutPhoto>(
 interface JustifiedLayoutProps<T extends LayoutPhoto> {
   photos: T[]
   renderItem: (photo: T) => ReactNode
+  columns: number
 }
 
 /** 自适应布局：每行等高，图片按比例分配宽度铺满容器 */
 export default function JustifiedLayout<T extends LayoutPhoto>({
   photos,
   renderItem,
+  columns,
 }: JustifiedLayoutProps<T>) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
@@ -72,7 +76,10 @@ export default function JustifiedLayout<T extends LayoutPhoto>({
     return () => observer.disconnect()
   }, [])
 
-  const rows = useMemo(() => buildRows(photos, width), [photos, width])
+  const rows = useMemo(
+    () => buildRows(photos, width, columns),
+    [photos, width, columns],
+  )
 
   return (
     <div className="flex flex-col gap-5" ref={containerRef}>

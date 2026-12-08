@@ -2,6 +2,7 @@
 export const ROUTES = {
   root: '/',
   library: '/library',
+  recent: '/recent',
   folders: '/folders',
   favorites: '/favorites',
   tags: '/tags',

@@ -21,6 +21,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to={ROUTES.library} replace /> },
       { path: ROUTES.library, element: <LibraryPage /> },
+      { path: ROUTES.recent, element: <LibraryPage mode="recent" /> },
       { path: ROUTES.folders, element: <FoldersPage /> },
       { path: ROUTES.favorites, element: <FavoritesPage /> },
       { path: ROUTES.tags, element: <TagsPage /> },

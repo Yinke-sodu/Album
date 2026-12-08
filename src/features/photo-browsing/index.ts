@@ -1,5 +1,6 @@
 export { default as GridLayout } from './components/GridLayout'
 export { default as JustifiedLayout } from './components/JustifiedLayout'
-export { default as LayoutMenu } from './components/LayoutMenu'
+export { default as LayoutSwitcher } from './components/LayoutSwitcher'
 export { default as MasonryLayout } from './components/MasonryLayout'
+export { useGalleryZoom } from './hooks/useGalleryZoom'
 export type { LayoutPhoto } from './types'

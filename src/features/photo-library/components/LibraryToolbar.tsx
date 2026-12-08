@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
-import { LayoutMenu } from '@/features/photo-browsing'
+import { LayoutSwitcher } from '@/features/photo-browsing'
 
 interface LibraryToolbarProps {
   keyword: string
@@ -15,10 +15,10 @@ interface LibraryToolbarProps {
 }
 
 const iconButtonClass =
-  'rounded p-0.5 text-ink transition-colors hover:bg-black/[0.04]'
+  'rounded text-ink transition-colors hover:bg-black/[0.04]'
 
 const toolButtonClass =
-  'flex items-center gap-1 rounded px-2 py-1 text-sm text-ink transition-colors hover:bg-black/[0.04]'
+  'flex h-9 items-center gap-1 rounded px-3 text-sm text-black transition-colors hover:bg-black/[0.04]'
 
 /** 图片库顶部工具栏：历史导航、排序标识、布局 / 颜色 / 评分入口、搜索 */
 export default function LibraryToolbar({
@@ -28,9 +28,9 @@ export default function LibraryToolbar({
   const navigate = useNavigate()
 
   return (
-    <header className="flex h-11 shrink-0 items-center justify-between px-5">
+    <header className="flex h-14 shrink-0 items-center justify-between bg-white px-5">
       <div className="flex items-center gap-1">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-[3px]">
           <button
             aria-label="后退"
             className={iconButtonClass}
@@ -48,12 +48,12 @@ export default function LibraryToolbar({
             <ChevronRight size={16} strokeWidth={1.5} />
           </button>
         </div>
-        <span className="text-sm text-ink">名称</span>
+        <span className="text-sm text-black">名称</span>
       </div>
 
       <div className="flex items-center gap-1.5">
-        <div className="flex items-center gap-2">
-          <LayoutMenu />
+        <div className="flex items-center gap-1">
+          <LayoutSwitcher />
           <button className={toolButtonClass} type="button">
             <Palette size={16} strokeWidth={1.5} />
             颜色
@@ -64,10 +64,10 @@ export default function LibraryToolbar({
           </button>
         </div>
 
-        <label className="flex h-7 w-[153px] items-center gap-1 rounded bg-chip px-1">
-          <Search className="text-ink" size={12} strokeWidth={1.5} />
+        <label className="flex h-9 w-[171px] items-center gap-1 rounded-lg bg-chip pr-2 pl-[11px]">
+          <Search className="text-black" size={16} strokeWidth={1.5} />
           <input
-            className="h-full w-full min-w-0 bg-transparent text-xs text-ink outline-none placeholder:text-ink"
+            className="h-full w-full min-w-0 bg-transparent text-xs text-black outline-none placeholder:text-black"
             onChange={(event) => onKeywordChange(event.target.value)}
             placeholder="搜索"
             type="search"
